@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="style/reset.css">
+  <link rel="stylesheet" href="style/style.css">
+  <link rel="stylesheet" href="https://use.typekit.net/cpg8qip.css">
+  <link rel="icon" href="import/bouledisco.png" type="image/png">
+</head>
+<body id="about">
+
+<header>
+  <div id="logo">
+    <a href="index.html"></a>
+  </div>
+  <ul>
+    <li><a href="index.html">Projects</a></li>
+    
+    <li><a href="about.html">About</a></li>
+  </ul>
+</header>
+
+<div class="about-wrap">
+
+  <img src="import/bouledisco.png" class="sticker s-disco" alt="">
+  <img src="import/soleil.png"     class="sticker s-soleil" alt="">
+  <img src="import/tortue.png"     class="sticker s-tortue" alt="">
+  <img src="import/motion.png"     class="sticker s-motion" alt="">
+ 
+  <img src="import/02appareil.png" class="sticker s-appareil" alt="">
+  <img src="import/avatar.png"     class="sticker s-avatar" alt="">
+
+  <img src="import/avatar.png"     class="sticker s-avatar" alt="">
+
+  <div class="center-content">
+    <h1 class="name-title">Serena</h1>
+    
+
+    <p class="bio-text">Hello, my name is Serena Delgado. Currently in my third year of DN MADE Numérique, specializing in Augmented Graphics, I strive to tell stories through my projects. Curious and passionate about brand identity and creative strategies, I love exploring how design can bring cohesive and evocative visual universes to life.</p>
+    <p class="bio-text">Browse my portfolio to see how this approach comes to life in my work !!</p>
+
+    
+
+    <a href="index.html" class="cta-link">Browse my projects →</a>
+  </div>
+
+</div>
+<script>
+  document.querySelectorAll('.sticker').forEach(el => {
+    let dragging = false, ox = 0, oy = 0;
+
+    el.addEventListener('mousedown', e => {
+      dragging = true;
+      const r = el.getBoundingClientRect();
+      ox = e.clientX - r.left;
+      oy = e.clientY - r.top;
+      el.style.position = 'fixed';
+      el.style.left = r.left + 'px';
+      el.style.top = r.top + 'px';
+      el.style.right = 'auto';
+      el.style.bottom = 'auto';
+      el.style.zIndex = 999;
+      e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', e => {
+      if (!dragging) return;
+      el.style.left = (e.clientX - ox) + 'px';
+      el.style.top  = (e.clientY - oy) + 'px';
+    });
+
+    document.addEventListener('mouseup', () => { dragging = false; });
+  });
+</script>
+</body>
+</html>
